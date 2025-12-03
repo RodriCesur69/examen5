@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= pokemon.nombre %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+  <%- include('partials/header') %>
+
+  <main class="contenedor-detalle">
+    <h2><%= pokemon.nombre %></h2>
+    
+    <div class="datos">
+      <span class="numero-grande"><%= pokemon.numero %></span>
+      <br>
+      <% pokemon.tipo.forEach(t => { %>
+        <span class="tipo"><%= t %></span>
+      <% }) %>
+    </div>
+
+    <img class="imagen-grande" src="<%= pokemon.imagen %>" alt="<%= pokemon.nombre %>">
+
+    <div class="texto-descripcion">
+      <%- pokemon.descripcion %>
+    </div>
+    
+    <div class="enlace-volver">
+      <a href="/">Volver a la PokéDex</a>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+
+</body>
+</html>

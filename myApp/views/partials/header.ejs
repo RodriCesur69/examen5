@@ -1,0 +1,13 @@
+<header class="cabecera">
+    <h1>PokéDex</h1>
+    <p>Enciclopedia Pokémon Completa</p>
+  </header>
+  
+  <nav class="menu">
+    <ul>
+      <li><a href="/">Todos</a></li>
+      <% tipos.forEach(tipo => { %>
+        <li><a href="/tipo/<%= tipo %>"><%= tipo %></a></li>
+      <% }) %>
+    </ul>
+  </nav>

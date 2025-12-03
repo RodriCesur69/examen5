@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PokéDex</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+  <%- include('partials/header') %>
+
+  <main class="contenedor-principal">
+    <h2>Pokémon Registrados</h2>
+
+    <div class="lista-pokemon">
+      <% pokemons.forEach(pokemon => { %>
+        <div class="tarjeta">
+          <a href="/pokemon/<%= pokemon.id %>">
+            <img src="<%= pokemon.imagen %>" alt="<%= pokemon.nombre %>">
+            <p class="numero"><%= pokemon.numero %></p>
+            <h3><%= pokemon.nombre %></h3>
+          </a>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+  
+</body>
+</html>
